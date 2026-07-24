@@ -1,0 +1,11 @@
+[versions]
+agp = "9.2.1"
+kotlin = "2.4.10"
+api = "82"
+
+[libraries]
+api = { module = "de.robv.android.xposed:api", version.ref = "api" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
