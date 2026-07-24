@@ -5,15 +5,13 @@ plugins {
 android {
     namespace = "com.amigo.nytgameshook"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version = release(37)
     }
 
     defaultConfig {
         applicationId = "com.amigo.nytgameshook"
         minSdk = 16
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -33,8 +31,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
 }
 
 dependencies {
     compileOnly(libs.api)
 }
+base.archivesName = "NYTGamesHook-v${android.defaultConfig.versionName}"
