@@ -25,12 +25,12 @@ jobs:
       - name: Get version
         id: version
         run: |
-          VERSION=$(grep "versionName" app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          VERSION=$(grep 'versionName =' app/build.gradle.kts | tr -d ' ' | cut -d'"' -f2)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
       - name: Build debug APK
         run: |
-          chmod =+x gradlew
+          chmod +x gradlew
           ./gradlew assembleDebug
 
       - name: Create Release
